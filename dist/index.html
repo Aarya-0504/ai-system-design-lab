@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="An interactive learning path through AI system design: inference, RAG, agents, safety, evaluation, and more.">
+  <title>AI System Design Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="articles.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="AI System Design Lab home"><span class="brand-mark">◎</span><span>AI System<br><strong>Design Lab</strong></span></a>
+      <div class="side-label">YOUR LEARNING PATH</div>
+      <nav id="stageNav" aria-label="Learning stages"></nav>
+      <div class="sidebar-foot"><span class="pulse"></span> Built for active learning<br><small>Progress is saved in this browser</small></div>
+    </aside>
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div class="crumb">LEARNING STUDIO <span>/</span> <strong id="crumbCurrent">Overview</strong></div>
+        <div class="top-actions"><button class="shortcut" id="searchFocus" aria-label="Focus search">⌕ <span>Search topics</span> <kbd>/</kbd></button><div class="avatar">AI</div></div>
+      </header>
+      <main id="mainContent">
+        <section class="hero" id="home">
+          <div class="hero-copy"><div class="eyebrow"><span class="spark">✦</span> YOUR AI ENGINEERING WORKSPACE</div><h1>Design AI systems<br><em>that actually work.</em></h1><p>Learn the building blocks, make real trade-offs, and practice explaining your designs. Follow the original guide at your own pace.</p><div class="hero-actions"><button class="primary-btn" id="continueBtn">Continue learning <span>↗</span></button><button class="ghost-btn" id="exploreBtn">Explore the curriculum</button></div></div>
+          <div class="hero-visual" aria-hidden="true"><div class="flow-label">A REAL REQUEST PATH</div><div class="flow-line"><span>01</span><strong>Ask</strong><small>user request</small></div><div class="flow-line"><span>02</span><strong>Find</strong><small>trusted context</small></div><div class="flow-line accent"><span>03</span><strong>Reason</strong><small>model + tools</small></div><div class="flow-line"><span>04</span><strong>Verify</strong><small>safety + eval</small></div><div class="flow-end">Every box is a design decision.</div></div>
+        </section>
+        <section class="stats-grid" aria-label="Learning progress"><div class="stat-card"><div class="stat-icon purple">◫</div><div><strong id="stageCount">14</strong><span>Learning stages</span></div></div><div class="stat-card"><div class="stat-icon blue">▤</div><div><strong id="topicCount">—</strong><span>Core topics</span></div></div><div class="stat-card"><div class="stat-icon green">✓</div><div><strong id="doneCount">0</strong><span>Topics mastered</span></div></div><div class="stat-card progress-stat"><div class="ring" id="progressRing"><span id="progressPercent">0%</span></div><div><strong>Your progress</strong><span>Keep the momentum</span></div></div></section>
+        <section class="content-section" id="curriculum"><div class="section-head"><div><div class="eyebrow muted">YOUR PATH</div><h2>Learn one system at a time</h2><p>Short examples first, original explanations next, deeper articles when you are ready.</p></div><div class="section-tools"><input id="topicSearch" type="search" placeholder="Search concepts..." aria-label="Search concepts"><select id="stageFilter" aria-label="Filter stages"><option value="all">All stages</option></select></div></div><div class="stage-grid" id="stageGrid"></div><div id="searchResults" class="search-results" hidden></div></section>
+        <section class="workspace-section" id="workspace"><div class="section-head"><div><div class="eyebrow muted">PRACTICE SPACE</div><h2>Learn by designing</h2><p>Test the decisions that shape a production AI system.</p></div></div><div class="tabs" role="tablist" aria-label="Practice tools"><button class="tab active" data-tab="design" role="tab" aria-selected="true">Architecture lab</button><button class="tab" data-tab="cost" role="tab" aria-selected="false">Token cost calculator</button><button class="tab" data-tab="quiz" role="tab" aria-selected="false">Knowledge check</button></div><div id="toolPanel"></div></section>
+        <footer><span>Based on <a href="https://github.com/amitshekhariitbhu/ai-system-design" target="_blank" rel="noopener">AI System Design</a> by Amit Shekhar / Outcome School (Apache 2.0). Linked article images belong to Outcome School.</span><span>Built to learn, practice, and revisit.</span></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="lessonDialog" aria-labelledby="lessonTitle"><div class="lesson-shell"><header class="lesson-header"><div><div class="eyebrow muted" id="lessonStage"></div><h2 id="lessonTitle"></h2></div><button class="icon-btn" id="closeLesson" aria-label="Close lesson">✕</button></header><div class="lesson-body"><aside class="lesson-rail"><div class="side-label">IN THIS LESSON</div><nav id="lessonToc"></nav><div class="lesson-note">Read the explanation, then write your own takeaway. Mark it complete when you can explain it without looking.</div></aside><article class="lesson-article" id="lessonArticle"></article></div><div class="lesson-bottom"><label for="lessonNotes">Your takeaway</label><textarea id="lessonNotes" placeholder="Explain the concept in your own words..." rows="2"></textarea><div><button class="ghost-btn" id="prevLesson">Previous</button><button class="primary-btn" id="completeLesson">Mark understood</button><button class="ghost-btn" id="nextLesson">Next</button></div></div></div></dialog>
+</body>
+</html>
+
